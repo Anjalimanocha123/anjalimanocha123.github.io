@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjali Manocha | Portfolio</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#000000; /* darker black */
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ================= PARTICLE BACKGROUND ================= */
+
+#particles{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* ================= LOADER ================= */
+
+#loader{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#000000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+}
+
+.loader-circle{
+    width:70px;
+    height:70px;
+    border:6px solid #00f7ff;
+    border-top:6px solid transparent;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+/* Gradient Welcome Text */
+
+#loader h2,
+nav h2,
+section h2{
+    background:linear-gradient(90deg,#00f7ff,#ff00c8);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:15px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.1); /* increased transparency */
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    position:relative;
+}
+
+nav ul li a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#ff00c8;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+    min-height:100vh;
+    padding:120px 10%;
+    text-align:center;
+}
+
+section h2{
+    font-size:48px; /* increased heading font size */
+    margin-bottom:25px;
+}
+
+/* ================= HOME ================= */
+
+.home{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.home-text{
+    flex:1;
+}
+
+.home-text h1{
+    font-size:60px; /* increased heading font size */
+    background:linear-gradient(90deg,#00f7ff,#ff00c8);
+    color:white;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.typing{
+    margin-top:20px;
+    font-size:28px; /* increased */
+    color:white;
+}
+
+.profile img{
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    border:4px white;
+    box-shadow:0 0 30px #00f7ff;
+}
+#about{
+    font-size: 20px;
+}
+
+/* ================= SKILL BARS ================= */
+
+.skills-container{
+    max-width:700px;
+    margin:60px auto;
+    text-align:left;
+}
+
+.skill-box{
+    margin-bottom:25px;
+}
+
+.skill-box p{
+    margin-bottom:8px;
+    font-weight:bold;
+    font-size:18px; /* slightly bigger */
+}
+
+.skill-bar{
+    width:100%;
+    height:12px;
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.skill-level{
+    height:100%;
+    width:0;
+    border-radius:20px;
+    background:linear-gradient(90deg,#00f7ff,#ff00c8);
+    box-shadow:0 0 15px #00f7ff;
+    transition:width 2s ease;
+}
+
+/* ================= SKILL BALL ================= */
+
+.ball-container{
+    margin-top:100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    perspective:1000px;
+}
+
+.skill-ball{
+    position:relative;
+    width:300px;
+    height:300px;
+    transform-style:preserve-3d;
+    animation:rotateBall 20s linear infinite;
+}
+
+@keyframes rotateBall{
+    0%{ transform:rotateX(0deg) rotateY(0deg); }
+    100%{ transform:rotateX(360deg) rotateY(360deg); }
+}
+
+.skill-ball span{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:
+        rotateY(calc(var(--i) * 45deg))
+        translateZ(140px);
+    background:rgba(0,255,255,0.1);
+    border:1px solid #00f7ff;
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:bold;
+    color:#00f7ff;
+    box-shadow:0 0 15px #00f7ff;
+    white-space:nowrap;
+    transition:0.3s;
+}
+
+.skill-ball span:hover{
+    background:#ff00c8;
+    box-shadow:0 0 25px #ff00c8;
+    cursor:pointer;
+}
+
+.skill-ball:hover{
+    animation-play-state:paused;
+}
+
+/* ================= PROJECTS ================= */
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #00f7ff;
+}
+
+/* ================= CONTACT ================= */
+
+.contact form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.contact input,.contact textarea{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+}
+
+.contact input:focus,.contact textarea:focus{
+    outline:none;
+    box-shadow:0 0 15px #00f7ff;
+}
+
+.contact button{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#00f7ff,#ff00c8);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.contact button:hover{
+    transform:scale(1.05);
+}
+
+@media(max-width:768px){
+    .home{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div id="loader">
+    <div class="loader-circle"></div>
+    <h2>Welcome to my Portfolio...</h2>
+</div>
+
+<nav>
+    <h2>Welcome to my Portfolio...</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="home">
+    <div class="home-text">
+        <h1>Hi, I'm Anjali Manocha</h1>
+        <div class="typing" id="typing"></div>
+    </div>
+    <div class="profile">
+        <img src="https://media.istockphoto.com/id/2149186896/vector/girl-working-on-laptop-vector-illustration-working-from-home-and-freelance-concept.jpg?s=612x612&w=0&k=20&c=JD3Lc9oJaBtF4loCBhfq_xitz8rQyJCN1u7xSQDyrtw=">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>I am Anjali, a creative CCA student passionate about web development and designing. I enjoy building simple, interactive, and user-friendly websites using HTML, CSS, and JavaScript. I am continuously learning and improving my skills to become a confident frontend developer.</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2>Technical Skills</h2>
+
+    <div class="skills-container">
+
+        <div class="skill-box">
+            <p>HTML</p>
+            <div class="skill-bar">
+                <div class="skill-level" data-width="90%"></div>
+            </div>
+        </div>
+
+        <div class="skill-box">
+            <p>CSS</p>
+            <div class="skill-bar">
+                <div class="skill-level" data-width="85%"></div>
+            </div>
+        </div>
+
+        <div class="skill-box">
+            <p>JavaScript</p>
+            <div class="skill-bar">
+                <div class="skill-level" data-width="70%"></div>
+            </div>
+        </div>
+
+        <div class="skill-box">
+            <p>MS Word</p>
+            <div class="skill-bar">
+                <div class="skill-level" data-width="95%"></div>
+            </div>
+        </div>
+
+        <div class="skill-box">
+            <p>MS Excel</p>
+            <div class="skill-bar">
+                <div class="skill-level" data-width="80%"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Animated Skill Ball -->
+    <div class="ball-container">
+        <div class="skill-ball">
+            <span style="--i:1">HTML</span>
+            <span style="--i:2">CSS</span>
+            <span style="--i:3">JavaScript</span>
+            <span style="--i:4">Word</span>
+            <span style="--i:5">Excel</span>
+            <span style="--i:6">Design</span>
+            <span style="--i:7">Frontend</span>
+            <span style="--i:8">Creative</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects-grid">
+        <div class="project-card">Portfolio Website</div>
+        <div class="project-card">Seat Reservation</div>
+        <div class="project-card">Craft Corner</div>
+        <div class="project-card">Handmade Paintings Explorer</div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<script>
+
+/* LOADER */
+window.addEventListener("load",()=>{
+    document.getElementById("loader").style.display="none";
+});
+
+/* TYPING */
+const text="IT Professional | Web Developer | Creative Designer";
+let i=0;
+function typing(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,50);
+    }
+}
+typing();
+
+/* CONTACT */
+function sendMessage(e){
+    e.preventDefault();
+    alert("Thank you for contacting Anjali Manocha!");
+}
+
+/* SKILL BAR ANIMATION */
+const skillLevels=document.querySelectorAll(".skill-level");
+
+window.addEventListener("scroll",()=>{
+    const skillsSection=document.querySelector("#skills");
+    const sectionTop=skillsSection.offsetTop;
+    const windowHeight=window.innerHeight;
+
+    if(window.scrollY+windowHeight>sectionTop+100){
+        skillLevels.forEach(skill=>{
+            skill.style.width=skill.getAttribute("data-width");
+        });
+    }
+});
+
+/* PARTICLES */
+
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particlesArray=[];
+
+class Particle{
+    constructor(){
+        this.x=Math.random()*canvas.width;
+        this.y=Math.random()*canvas.height;
+        this.size=Math.random()*3+1;
+        this.speedY=Math.random()*1+0.5;
+    }
+    update(){
+        this.y-=this.speedY;
+        if(this.y<0){
+            this.y=canvas.height;
+            this.x=Math.random()*canvas.width;
+        }
+    }
+    draw(){
+        ctx.fillStyle="#00f7ff";
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+
+function init(){
+    for(let i=0;i<120;i++){
+        particlesArray.push(new Particle());
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particlesArray.forEach(p=>{
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animate);
+}
+
+init();
+animate();
+
+</script>
+
+</body>
+</html>
